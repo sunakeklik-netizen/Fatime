@@ -1,0 +1,57 @@
+-- Geliştirilmiş Fatime Script v3 – Grow a Garden için
+-- KRNL ile çalışacak şekilde tasarlanmıştır.
+
+local Rayfield = loadstring(game:HttpGet('https://raw.githubusercontent.com/shlexware/Rayfield/main/source'))()
+
+-- GUI Penceresi
+local Window = Rayfield:CreateWindow({
+    Name = "🎀 Fatime Script v3 – Grow a Garden",
+    LoadingTitle = "Fatime Grow a Garden Yükleniyor...",
+    LoadingSubtitle = "En Son Sürüm!",
+    ConfigurationSaving = { Enabled = false },
+    KeySystem = true,
+    KeySettings = {
+        Title = "Fatime Key",
+        Subtitle = "Anahtarınızı girin",
+        Note = "Key: Fatime",
+        FileName = "FatimeKey",
+        SaveKey = false,
+        GrabKeyFromSite = false,
+        Key = { "Fatime" }
+    }
+})
+
+-- Ana Sekme
+local MainTab = Window:CreateTab("🌿 Pet & Mutasyon Spawner", 4483362458)
+
+-- Pet ve mutasyon seçimlerini yapabilme
+local chosenPet = "Kitsune"
+local chosenMutation = "Ascended"
+
+MainTab:CreateInput({
+    Name = "Pet Adı",
+    PlaceholderText = "Örn: Kitsune, Bunny, Crow",
+    RemoveTextAfterFocusLost = false,
+    Callback = function(Text)
+        chosenPet = Text
+    end,
+})
+
+MainTab:CreateInput({
+    Name = "Mutasyon Türü",
+    PlaceholderText = "Örn: Ascended, Radiant, Eldritch",
+    RemoveTextAfterFocusLost = false,
+    Callback = function(Text)
+        chosenMutation = Text
+    end,
+})
+
+-- Pet Spawn Etme Butonu
+MainTab:CreateButton({
+    Name = "🌟 Pet Spawn Et",
+    Callback = function()
+        local rs = game:GetService("ReplicatedStorage")
+        local spawnRemote = rs:FindFirstChild("SpawnMutatedPet") or rs:FindFirstChild("SpawnPet")
+
+        if spawnRemote and spawnRemote:IsA("RemoteEvent") then
+            spawnR
